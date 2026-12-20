@@ -1,0 +1,20 @@
+package com.example.customer360;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class CustomerRepositoryTest {
+    private final CustomerRepository repo = new CustomerRepository();
+    @Test public void findsCustomer() {
+        Customer c = repo.find("C1001");
+        assertEquals("C1001", c.getCustomerId());
+        assertEquals("ACTIVE", c.getStatus());
+    }
+    @Test public void hasTwoFixtureRecords() {
+        assertEquals(2, repo.list().size());
+    }
+    @Test(expected = IllegalArgumentException.class)
+    public void rejectsBlankId() {
+        repo.find(" ");
+    }
+}

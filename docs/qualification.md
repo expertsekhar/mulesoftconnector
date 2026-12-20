@@ -106,3 +106,34 @@ in-memory pending queue; durability of the upstream, actual Mule
 callbacks, reconnection, watermark/replay, real broker and deployment
 topology remain pending. No production deployment, Exchange publication,
 or GitHub Actions run was initiated.
+
+## Milestone 4 offline smoke evidence (2026-12-20)
+
+Command: `python3 scripts/verify.py --reduced-jre`.
+
+| Lane | Passed |
+|---|---:|
+| Milestone 1–3 regression | 183 |
+| Chapter 12 book HTTP scenarios | 5 |
+| Chapter 12 Java unit and live loopback HTTP contract checks | 23 |
+| Chapter 13 synthetic descriptor and version-policy tests | 19 |
+| Chapter 14 synthetic SHA-256 checks | 8 |
+| **Total** | **238** |
+
+55 new checks passed; all 183 earlier checks passed again. 37 Java
+17-target compiled class files (major 61), compiled and run with Java
+21.0.13.1 reduced-runtime mode. Full compiler --release 17/API signature
+checking and actual JDK 17 execution are still pending.
+
+The workflow and two inactive examples parsed locally using PyYAML BaseLoader;
+the active manual-only workflow's readonly permissions, full action SHAs,
+no secrets and full-JDK command were inspected. This check is separate
+from the regression count; no hosted Actions job was started. Action SHAs
+were resolved from official action repositories, not audited. The first
+local compilation caught a malformed quoted Java fixture assertion; it was
+corrected and the complete suite passed on rerun.
+
+Actual Maven install/verify, generated artifact descriptor, SDK tests,
+MUnit, runtime/transport qualification, dependency scanning and SBOM,
+artifact promotion, Exchange and deployment remain pending. See
+[release checklist](release-checklist.md) for the explicit NO-GO gates.

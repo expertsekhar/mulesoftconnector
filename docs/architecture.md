@@ -17,7 +17,10 @@ wired to Mule SDK HTTP connectivity. Milestone 2 adds typed operations, local me
 classification and deterministic retry simulation. Milestone 3 adds a protected loopback resource, independent cursor
 traversals, bounded byte copying, and a separate SQLite sink receipt lab.
 The queue stub is in memory; no remote broker or real customer writes occur.
-Future work covers SDK qualification, packaging, and AI tools.
+Milestone 4 connects a JDK HTTP test client to a local fault fixture,
+adds synthetic descriptor/version and checksum checks, and configures
+manual-only offline CI. No actual SDK artifact or remote publication exists.
+Future work covers performance, alternative connector styles and AI tools.
 Never retry mutations blindly or expose local fixtures on public interfaces.
 
 Design decisions: explicit operation contracts; deterministic fixture data;

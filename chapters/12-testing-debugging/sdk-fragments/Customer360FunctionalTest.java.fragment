@@ -1,0 +1,14 @@
+public class Customer360FunctionalTest
+    extends MuleArtifactFunctionalTestCase {
+    @Override
+    protected String getConfigFile() {
+        return "customer360-test.xml";
+    }
+
+    @Test
+    public void lookupUsesGeneratedBinding() throws Exception {
+        Event e = flowRunner("lookupFixture").run();
+        Object id = e.getMessage().getPayload().getValue();
+        assertEquals("C1001", id);
+    }
+}

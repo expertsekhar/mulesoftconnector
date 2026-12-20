@@ -1,0 +1,44 @@
+name: Offline companion qualification
+
+# Deliberately manual: no automatic Actions consumption, no publish/deploy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Run full offline regression on JDK 17
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification
+          {
+            echo "Source commit: $GITHUB_SHA"
+            python3 --version
+            java -version
+            javac -version
+            python3 scripts/verify.py
+          } 2>&1 | tee qualification/offline.log
+      - name: Archive offline test output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: offline-qualification
+          path: qualification/offline.log
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,26 @@
+# Customer360 release readiness — NO-GO for Exchange/public deployment
+
+Status at M4: source labs only. A pass in a local fixture never substitutes
+for the corresponding SDK/runtime test.
+
+| Gate | Required evidence | Current state |
+|---|---|---|
+| Offline regression | Recorded test output and source revision | Reduced JRE smoke passed |
+| JDK 17 | Full compiler --release 17 and runtime execution | Pending manual workflow run |
+| SDK toolchain | Pinned Maven/wrapper checksums, effective POM, SDK parent and dependency resolution | Pending |
+| SDK package | Actual generated Mule plugin, GAV, descriptor, SHA-256 | Pending; synthetic metadata gate tested |
+| Java and runtime compatibility | JDK and Mule patches, component minimums, actual tests per lane | Pending; no 4.9 support claim |
+| Functional tests | Generated XML binding, errors, metadata, lifecycle, stream/source behavior | Pending |
+| Consumer MUnit | Exact plugin resolved, real and mocked flow evidence | Pending |
+| Security and licensing | Dependency/SBOM scan, license review, credential/transport controls | Pending |
+| Reproducibility/provenance | Trusted build identity, source commit, artifact and independently trusted digest | Pending |
+| Publication authorization | Explicit approval, exact release GAV, target region and business group, protected release controls | Not authorized |
+| Remote validation and recovery | Fresh Exchange consumer verification, previous approved GAV and rollback rehearsal | Pending; no asset published |
+
+Do not use the illustrative 1.0.0 coordinates as an approved version.
+No license for the repository has yet been selected. The manual offline
+workflow does not request Exchange credentials and cannot publish. Keep
+the SDK and release example workflows inactive until their prerequisites
+are met. Once enabled, require proper release approvals even if a GitHub
+plan lacks protected environment reviewers. Record failure/skips separately
+from passes, and stop publication on any missing required evidence.

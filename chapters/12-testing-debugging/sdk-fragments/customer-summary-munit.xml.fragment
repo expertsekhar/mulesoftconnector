@@ -1,0 +1,22 @@
+<munit:test name="customer-summary-test">
+  <munit:behavior>
+    <munit-tools:mock-when
+        processor="customer360:get-customer">
+      <munit-tools:then-return>
+        <munit-tools:payload value="#[{
+          customerId: 'C1001', status: 'ACTIVE'}]"/>
+      </munit-tools:then-return>
+    </munit-tools:mock-when>
+  </munit:behavior>
+  <munit:execution>
+    <flow-ref name="customer-summary"/>
+  </munit:execution>
+  <munit:validation>
+    <munit-tools:assert-that expression="#[payload.id]"
+        is="#[MunitTools::equalTo('C1001')]"/>
+    <munit-tools:assert-that expression="#[payload.active]"
+        is="#[MunitTools::equalTo(true)]"/>
+    <munit-tools:verify-call
+        processor="customer360:get-customer" times="1"/>
+  </munit:validation>
+</munit:test>

@@ -1,0 +1,7 @@
+<!-- customer360-test.xml: inner flow fragment -->
+<flow name="lookupFixture">
+  <customer360:get-customer
+      config-ref="Customer360_Test_Config"
+      customerId="C1001"/>
+  <set-payload value="#[payload.customerId]"/>
+</flow>

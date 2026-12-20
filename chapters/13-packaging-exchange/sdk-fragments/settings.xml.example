@@ -1,0 +1,8 @@
+<!-- Maven settings.xml: inject values from CI secrets -->
+<servers>
+  <server>
+    <id>customer360-exchange</id>
+    <username>~~~Client~~~</username>
+    <password>${env.EXCHANGE_CLIENT_ID}~?~${env.EXCHANGE_SECRET}</password>
+  </server>
+</servers>

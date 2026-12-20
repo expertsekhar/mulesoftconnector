@@ -1,0 +1,6 @@
+<!-- Companion adaptation: complete the root namespaces and test configuration
+     using the actual generated SDK project. Not an executed Mule test. -->
+<flow name="customer-summary">
+  <customer360:get-customer config-ref="Customer360_Test_Config" customerId="C1001"/>
+  <set-payload value="#[{id: payload.customerId, active: payload.status == 'ACTIVE'}]"/>
+</flow>

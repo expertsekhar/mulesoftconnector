@@ -1,0 +1,9 @@
+<distributionManagement>
+  <repository>
+    <id>customer360-exchange</id>
+    <url>
+      https://maven.anypoint.mulesoft.com/api/v3/organizations/ORG_ID/maven
+    </url>
+    <layout>default</layout>
+  </repository>
+</distributionManagement>
