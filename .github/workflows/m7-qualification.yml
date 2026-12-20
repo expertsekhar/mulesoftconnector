@@ -1,0 +1,35 @@
+name: M7 isolated SDK starter qualification
+on:
+  push:
+    branches: ['qualification/m7']
+    paths: ['.github/workflows/m7-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/qualification/m7'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify offline suite and SDK starter only
+        run: |
+          python3 scripts/m7/qualify.py --source "$GITHUB_SHA" --output qualification
+      - name: Archive diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m7-qualification-evidence
+          path: qualification/
+          if-no-files-found: warn
+          retention-days: 14

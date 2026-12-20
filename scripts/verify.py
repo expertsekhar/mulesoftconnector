@@ -61,6 +61,8 @@ def main():
                    "17-ai-agentic-mcp/offline", "18-enterprise-capstone/offline"):
         run(sys.executable, "-m", "unittest", "discover", "-s",
             ROOT / "chapters" / folder, "-p", "test_*.py", "-v")
+    run(sys.executable, "-m", "unittest", "discover", "-s", ROOT / "scripts/m7",
+        "-p", "test_*.py", "-v")
     print("PASS: offline companion checks (SDK/Mule runtime excluded)")
 
 if __name__ == "__main__":
