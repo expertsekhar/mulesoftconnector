@@ -1,0 +1,86 @@
+{
+  "source": "8033220a4fbce26923763fccce00f8906700d52e",
+  "scope": "Chapter 4 starter only; not release approval",
+  "lanes": {
+    "jdk17": {
+      "status": "PASS",
+      "detail": "Exact Java/Javac 17 required"
+    },
+    "maven": {
+      "status": "PASS",
+      "detail": "Exact Maven 3.9.8 running on Java 17 required"
+    },
+    "offline": {
+      "status": "PASS",
+      "detail": "Exit 0; strict JDK17 mode"
+    },
+    "sdk_build": {
+      "status": "PASS",
+      "detail": "Maven clean verify exit 0"
+    },
+    "unit_reports": {
+      "status": "PASS",
+      "detail": {
+        "repositoryTests": 5,
+        "reportedTests": 5
+      }
+    },
+    "package_metadata": {
+      "status": "PASS",
+      "detail": {
+        "artifact": "customer360-connector-0.1.0-SNAPSHOT-mule-plugin.jar",
+        "sha256": "dfad8248b054d745239637a745bbf10f5b4d9382f75b9f9fe5cba81b3dea2a95",
+        "descriptor": {
+          "extensionModelLoaderDescriptor": {
+            "id": "java",
+            "attributes": {
+              "type": "com.example.customer360.Customer360Extension",
+              "version": "0.1.0-SNAPSHOT"
+            }
+          },
+          "name": "Customer360",
+          "requiredProduct": "MULE",
+          "classLoaderModelLoaderDescriptor": {
+            "id": "mule",
+            "attributes": {
+              "privilegedExportedPackages": [],
+              "privilegedArtifactIds": [],
+              "exportedPackages": [
+                "com.example.customer360"
+              ],
+              "exportedResources": []
+            }
+          },
+          "bundleDescriptorLoader": {
+            "id": "mule",
+            "attributes": {}
+          },
+          "minMuleVersion": "4.11.0",
+          "supportedJavaVersions": [
+            "17"
+          ]
+        },
+        "candidateClassFiles": 6,
+        "scope": "Metadata/bytecode only; no Mule runtime compatibility claim"
+      }
+    },
+    "dependency_tree": {
+      "status": "PASS",
+      "detail": "Exit 0; dependency inventory only"
+    },
+    "sbom": {
+      "status": "PASS",
+      "detail": {
+        "exit": 0,
+        "files": [
+          "bom.json",
+          "bom.xml"
+        ]
+      }
+    },
+    "source_checkout": {
+      "status": "PASS",
+      "detail": "Exact clean tracked checkout"
+    }
+  }
+}

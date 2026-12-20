@@ -34,3 +34,15 @@ the SDK build. This tests the documented minimum version as an isolated
 diagnostic, not a production recommendation. The earlier run remains
 the historical baseline; a new run must demonstrate a fix. The actual
 candidate JAR is archived (when produced), not deployed or published.
+
+### Hosted M7.1 result — PASS (20 December 2026)
+
+- [Run 50627535677](https://github.com/expertsekhar/mulesoftconnector/actions/runs/50627535677), exact source `8033220a4fbce26923763fccce00f8906700d52e`.
+- Official Apache Maven 3.9.8 binary SHA-512 verified by the runner; Maven ran on Temurin 17.0.21.1. Exact clean checkout confirmed.
+- All nine qualification lanes PASS. Strict JDK 17 offline regression: 354 checks; five Surefire repository tests, no failures/errors/skips.
+- `mvn clean verify`: BUILD SUCCESS. The formerly failing SDK 1.11.0 extension-model goal, documentation generation, package and extension-validate goals completed. MUnit explicitly reported no suites; no runtime testing credit.
+- Generated diagnostic JAR: `customer360-connector-0.1.0-SNAPSHOT-mule-plugin.jar` (8,034 bytes), SHA-256 `dfad8248b054d745239637a745bbf10f5b4d9382f75b9f9fe5cba81b3dea2a95`. GAV `com.example.customer360:customer360-connector:0.1.0-SNAPSHOT`; Mule plugin classifier. Independently re-inspected actual descriptor, six Java 17 class files, candidate SHA-256 and five named Surefire cases. Descriptor declares `Customer360`, `requiredProduct=MULE`, `minMuleVersion=4.11.0`, Java 17, entry point `com.example.customer360.Customer360Extension`. The model generation goal passed; runtime operation binding still unverified.
+- Dependency tree: BUILD SUCCESS. CycloneDX 1.6 JSON/XML SBOM generated with 21 components; 22 dependency entries in JSON. Not an advisory/license scan. Internal SDK artifact and provided runtime dependency inventories require separate review; no vulnerability-free claim.
+- [Diagnostic archive (JAR, SBOM, logs)](https://github.com/expertsekhar/mulesoftconnector/actions/runs/50627535677/artifacts/17366433805), 47,372 bytes, downloaded and independently verified SHA-256 `787da8d638d7b3aa87d771bff8a6b3c57f835bc41cda7c5a6a49dd5512d066f7`; expires 3 January 2027.
+- [Exact qualification JSON](evidence/m7-run-50627535677.json) and [component inventory](evidence/m71-component-inventory.json) persist in this repository.
+- Next: [M7.2 runtime test plan](m7-runtime-test-plan.md). M7.1 PASS for the Chapter 4 starter only. Production release remains NO-GO. Maven 3.9.8 is an isolated compatibility baseline; review current supported Maven and action versions before a permanent production workflow.

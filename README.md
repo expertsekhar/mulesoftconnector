@@ -28,8 +28,7 @@ python3 scripts/verify.py
 
 The default offline checks compile with `javac --release 17`, exercise the domain and
 connection logic, then run loopback HTTP, schema and SQLite receipt tests. They do **not** build
-or run Mule. The qualification environment lacked a full JDK; the explicit `--reduced-jre` smoke mode compiled Java 17-target bytecode and ran it on Java 21, without Java 17 API-signature checking. Full JDK 17 validation is pending. The SDK project candidate and XML fragments need actual Maven,
-Mule SDK and runtime qualification.
+or run Mule. The qualification environment lacked a full JDK; the explicit `--reduced-jre` smoke mode compiled Java 17-target bytecode and ran it on Java 21, without Java 17 API-signature checking. The isolated M7.1 qualification passed 354 strict JDK 17 checks and built the Chapter 4 SDK starter using checksum-pinned Maven 3.9.8. The separate chapter fragments still need full SDK integration and Mule runtime qualification. See [M7 qualification evidence](docs/m7-qualification.md).
 
 - [All 18 chapters and planned labs](docs/chapter-map.md)
 - [Architecture and safety boundaries](docs/architecture.md)

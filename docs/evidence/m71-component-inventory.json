@@ -1,0 +1,155 @@
+{
+  "source": "8033220a4fbce26923763fccce00f8906700d52e",
+  "artifact_sha256": "dfad8248b054d745239637a745bbf10f5b4d9382f75b9f9fe5cba81b3dea2a95",
+  "sbom_format": "CycloneDX 1.6",
+  "scope": "21 components from generated SBOM; inventory only, not vulnerability scan",
+  "components": [
+    {
+      "group": "org.mule.sdk",
+      "name": "mule-sdk-api",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.sdk/mule-sdk-api@1.0.0?type=jar"
+    },
+    {
+      "group": "org.mule.runtime",
+      "name": "mule-api",
+      "version": "1.5.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.runtime/mule-api@1.5.0?type=jar"
+    },
+    {
+      "group": "org.mule.runtime",
+      "name": "mule-metadata-model-api",
+      "version": "1.5.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.runtime/mule-metadata-model-api@1.5.0?type=jar"
+    },
+    {
+      "group": "org.mule.runtime",
+      "name": "mule-message-metadata-model",
+      "version": "1.5.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.runtime/mule-message-metadata-model@1.5.0?type=jar"
+    },
+    {
+      "group": "org.apache.commons",
+      "name": "commons-lang3",
+      "version": "3.12.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.12.0?type=jar"
+    },
+    {
+      "group": "commons-io",
+      "name": "commons-io",
+      "version": "2.13.0",
+      "scope": "required",
+      "purl": "pkg:maven/commons-io/commons-io@2.13.0?type=jar"
+    },
+    {
+      "group": "org.slf4j",
+      "name": "slf4j-api",
+      "version": "2.0.7",
+      "scope": "required",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.7?type=jar"
+    },
+    {
+      "group": "javax.inject",
+      "name": "javax.inject",
+      "version": "1",
+      "scope": "required",
+      "purl": "pkg:maven/javax.inject/javax.inject@1?type=jar"
+    },
+    {
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "32.1.1-jre",
+      "scope": "required",
+      "purl": "pkg:maven/com.google.guava/guava@32.1.1-jre?type=jar"
+    },
+    {
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.1",
+      "scope": "required",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.1?type=jar"
+    },
+    {
+      "group": "com.google.guava",
+      "name": "listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "scope": "required",
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar"
+    },
+    {
+      "group": "org.checkerframework",
+      "name": "checker-qual",
+      "version": "3.33.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.checkerframework/checker-qual@3.33.0?type=jar"
+    },
+    {
+      "group": "com.google.errorprone",
+      "name": "error_prone_annotations",
+      "version": "2.18.0",
+      "scope": "required",
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.18.0?type=jar"
+    },
+    {
+      "group": "com.google.j2objc",
+      "name": "j2objc-annotations",
+      "version": "2.8",
+      "scope": "required",
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@2.8?type=jar"
+    },
+    {
+      "group": "com.github.ben-manes.caffeine",
+      "name": "caffeine",
+      "version": "2.8.0",
+      "scope": "required",
+      "purl": "pkg:maven/com.github.ben-manes.caffeine/caffeine@2.8.0?type=jar"
+    },
+    {
+      "group": "com.sun.activation",
+      "name": "jakarta.activation",
+      "version": "1.2.2",
+      "scope": "required",
+      "purl": "pkg:maven/com.sun.activation/jakarta.activation@1.2.2?type=jar"
+    },
+    {
+      "group": "com.vdurmont",
+      "name": "semver4j",
+      "version": "3.1.0",
+      "scope": "required",
+      "purl": "pkg:maven/com.vdurmont/semver4j@3.1.0?type=jar"
+    },
+    {
+      "group": "org.mule.runtime",
+      "name": "mule-artifact-declaration",
+      "version": "1.5.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.runtime/mule-artifact-declaration@1.5.0?type=jar"
+    },
+    {
+      "group": "org.mule.runtime",
+      "name": "mule-artifact-declaration-persistence",
+      "version": "1.5.0",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.runtime/mule-artifact-declaration-persistence@1.5.0?type=jar"
+    },
+    {
+      "group": "com.google.code.gson",
+      "name": "gson",
+      "version": "2.8.9",
+      "scope": "required",
+      "purl": "pkg:maven/com.google.code.gson/gson@2.8.9?type=jar"
+    },
+    {
+      "group": "org.mule.runtime",
+      "name": "api-annotations",
+      "version": "1.4.1",
+      "scope": "required",
+      "purl": "pkg:maven/org.mule.runtime/api-annotations@1.4.1?type=jar"
+    }
+  ]
+}
