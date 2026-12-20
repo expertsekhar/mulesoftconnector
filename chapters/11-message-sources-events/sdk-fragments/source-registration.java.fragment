@@ -1,0 +1,2 @@
+// Add to the existing extension declaration.
+@Sources(OnCustomerChange.class)

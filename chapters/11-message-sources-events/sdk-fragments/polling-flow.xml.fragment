@@ -1,0 +1,10 @@
+<flow name="customer-change-ingestion">
+  <customer360:on-customer-change
+      config-ref="Customer360_Config">
+    <scheduling-strategy>
+      <fixed-frequency frequency="30" timeUnit="SECONDS"/>
+    </scheduling-strategy>
+  </customer360:on-customer-change>
+
+  <!-- Validate, apply idempotent update, acknowledge. -->
+</flow>

@@ -1,0 +1,6 @@
+// Fragment: fixed, pre-authorized local training export.
+@MediaType(value = "application/octet-stream", strict = false)
+public InputStream downloadExport() throws IOException {
+    Path file = Paths.get("training", "customers.csv");
+    return Files.newInputStream(file);
+}

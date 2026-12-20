@@ -1,0 +1,24 @@
+public class OnCustomerChange extends
+    PollingSource<CustomerChange, ChangeAttributes> {
+
+    @Override
+    public void poll(
+        PollContext<CustomerChange, ChangeAttributes> ctx) {
+        if (ctx.isSourceStopping()) return;
+        for (CustomerChange change : fetchPending(100)) {
+            if (ctx.isSourceStopping()) break;
+            ctx.accept(item -> {
+                item.setId(scopedEventId(change));
+                item.setResult(toResult(change));
+            });
+        }
+    }
+
+    @Override
+    public void onRejectedItem(
+        Result<CustomerChange, ChangeAttributes> result,
+        SourceCallbackContext context) {
+        // No resources owned by these detached POJOs.
+        // Leave rejected events pending at the API.
+    }
+}

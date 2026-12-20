@@ -1,0 +1,17 @@
+public class CustomerChangeListener
+    extends Source<CustomerChange, ChangeAttributes> {
+    private Subscription subscription;
+
+    @Override
+    public void onStart(
+        SourceCallback<CustomerChange, ChangeAttributes> cb) {
+        subscription = subscribe(change ->
+            cb.handle(toResult(change)));
+    }
+
+    @Override
+    public void onStop() {
+        closeSubscriptionSafely(subscription);
+        subscription = null;
+    }
+}

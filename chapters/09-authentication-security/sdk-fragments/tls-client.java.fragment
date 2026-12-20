@@ -1,0 +1,8 @@
+// Required secure transport configuration
+@Parameter
+private TlsContextFactory tlsContext;
+
+// Inside managed HTTP client creation:
+httpClient = httpService.client(c -> c
+    .setName(configName)
+    .setTlsContextFactory(tlsContext));

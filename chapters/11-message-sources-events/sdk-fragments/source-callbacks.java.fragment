@@ -1,0 +1,18 @@
+// Inside the push listener's event handler:
+SourceCallbackContext ctx = cb.createContext();
+ctx.setVariable("eventId", change.id());
+cb.handle(toResult(change), ctx);
+
+// Callback methods are source-class members.
+@OnSuccess
+public void succeeded(SourceCallbackContext ctx) {
+    recordOutcome(ctx, "SUCCESS");
+}
+@OnError
+public void failed(SourceCallbackContext ctx) {
+    recordOutcome(ctx, "FAILURE");
+}
+@OnTerminate
+public void terminated(SourceCallbackContext ctx) {
+    releaseEventResources(ctx);
+}

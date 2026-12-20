@@ -1,0 +1,10 @@
+<!-- Illustrative: generated Customer360 XML namespace -->
+<customer360:list-customers-paged
+    config-ref="Customer360_Config" pageSize="200">
+    <ee:repeatable-file-store-iterable inMemoryObjects="100"/>
+</customer360:list-customers-paged>
+
+<customer360:download-export>
+    <repeatable-file-store-stream
+        inMemorySize="64" bufferUnit="KB"/>
+</customer360:download-export>

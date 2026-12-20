@@ -1,0 +1,3 @@
+# secure.yaml - illustrative placeholder only
+customer360:
+  clientSecret: "![REPLACE_WITH_ENCRYPTED_VALUE]"

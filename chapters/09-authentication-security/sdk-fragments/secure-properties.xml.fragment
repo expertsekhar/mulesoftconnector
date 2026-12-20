@@ -1,0 +1,5 @@
+<!-- Application secure-properties configuration -->
+<secure-properties:config name="Secure_Config"
+    file="secure.yaml" key="${runtime.secretKey}">
+  <secure-properties:encrypt/>
+</secure-properties:config>

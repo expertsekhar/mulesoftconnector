@@ -77,3 +77,32 @@ real HTTP transport timeouts, Mule error namespace, reconnection,
 MUnit, runtime/CI qualification and Exchange publication remain pending.
 Retry tests use a synthetic clock and injected faults; the application
 must supply a timeout-enforcing transport and coordinate retry ownership.
+
+## Milestone 3 offline smoke evidence (2026-12-20)
+
+Command: `python3 scripts/verify.py --reduced-jre`.
+
+| Lane | Passed |
+|---|---:|
+| Milestone 1–2 regression | 107 |
+| Chapter 9 protected loopback fixture | 12 |
+| Chapter 10 Java paging and bounded byte-copy checks | 43 |
+| Chapter 10 book Python cursor-contract checks | 5 |
+| Chapter 11 transactional SQLite receipt tests | 16 |
+| **Total** | **183** |
+
+76 new checks passed; all 107 earlier checks passed again. 36 compiled
+class files had major version 61. Java 21.0.13.1 source/target 17
+smoke and execution on Java 21 only. The required full JDK 17 and Maven
+toolchain are still absent; strict API signature checking, SDK packaging,
+MUnit and Mule execution remain pending.
+
+Chapter 9 tests only a synthetic loopback bearer-token resource, not
+OAuth/TLS or actual multi-tenant authorization. Chapter 10 uses synthetic
+pages, a fixed CSV and generated 1 MiB stream; real transport,
+repeatability, timeouts, spill and memory qualification remain pending.
+Chapter 11 tests SQLite transactions and independent connections with an
+in-memory pending queue; durability of the upstream, actual Mule
+callbacks, reconnection, watermark/replay, real broker and deployment
+topology remain pending. No production deployment, Exchange publication,
+or GitHub Actions run was initiated.

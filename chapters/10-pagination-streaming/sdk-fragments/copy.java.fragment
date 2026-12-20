@@ -1,0 +1,10 @@
+// Sink supplied by the operation's transport.
+// The caller owns the input and output resource lifetimes.
+static void copy(InputStream in, OutputStream out)
+        throws IOException {
+    byte[] buffer = new byte[8192];
+    int n;
+    while ((n = in.read(buffer)) != -1) {
+        out.write(buffer, 0, n);
+    }
+}

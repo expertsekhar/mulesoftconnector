@@ -1,0 +1,7 @@
+{
+  "items": [
+    {"customerId": "C1001", "status": "ACTIVE"},
+    {"customerId": "C1002", "status": "INACTIVE"}
+  ],
+  "nextCursor": "opaque-token-2"
+}

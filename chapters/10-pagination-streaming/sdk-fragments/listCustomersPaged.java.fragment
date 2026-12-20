@@ -1,0 +1,31 @@
+public PagingProvider<Customer360Connection, Customer>
+    listCustomersPaged(int pageSize) {
+    if (pageSize < 1 || pageSize > 200) throw invalidPageSize();
+    return new PagingProvider<Customer360Connection,
+                              Customer>() {
+        private String cursor;
+        private boolean finished;
+        private int calls;
+
+        @Override
+        public List<Customer> getPage(Customer360Connection c) {
+            if (finished) return Collections.emptyList();
+            if (++calls > 10000) throw pageLimitExceeded();
+            Page page = c.fetchPage(cursor, pageSize);
+            String next = page.nextCursor();
+            if (next != null && (page.items().isEmpty()
+                    || next.equals(cursor)))
+                throw invalidPageResponse();
+            cursor = next;
+            finished = next == null;
+            return page.items();
+        }
+        @Override
+        public Optional<Integer> getTotalResults(
+                Customer360Connection c) {
+            return Optional.empty();
+        }
+        @Override
+        public void close(Customer360Connection c) {}
+    };
+}

@@ -1,0 +1,6 @@
+// Alternative provider declaration fragment
+@AuthorizationCode(
+    authorizationUrl = "https://id.example.com/authorize",
+    accessTokenUrl = "https://id.example.com/token",
+    defaultScopes = "customers.read")
+// Provider contains AuthorizationCodeState.

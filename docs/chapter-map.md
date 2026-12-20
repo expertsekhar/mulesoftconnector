@@ -2,7 +2,7 @@
 
 Page numbers refer to the December 2026, 150-page interior.
 
-| Ch. | Chapter | Page | Status after M2 |
+| Ch. | Chapter | Page | Status after M3 |
 |---|---|---:|---|
 | 01 | [Modern MuleSoft and Anypoint Platform](../chapters/01-modern-anypoint/README.md) | 7 | Foundation exercise |
 | 02 | [Anatomy of a MuleSoft Connector](../chapters/02-connector-anatomy/README.md) | 14 | Foundation exercise |
@@ -12,9 +12,9 @@ Page numbers refer to the December 2026, 150-page interior.
 | 06 | [Operations, Parameters and Data Models](../chapters/06-operations-parameters-models/README.md) | 48 | Offline verified; SDK fragments pending |
 | 07 | [DataSense and Dynamic Metadata](../chapters/07-datasense-dynamic-metadata/README.md) | 57 | Offline projection and schema checks; Studio pending |
 | 08 | [Exception Handling and Resilience](../chapters/08-errors-resilience/README.md) | 64 | Offline verified; SDK error model and transport pending |
-| 09 | Authentication and Enterprise Security | 72 | Planned local authentication fixture |
-| 10 | Pagination, Streaming and Large Data | 81 | Planned paging and stream closure |
-| 11 | Message Sources and Event-Driven Connectors | 89 | Planned checkpoint and duplicate safety |
+| 09 | [Authentication and Enterprise Security](../chapters/09-authentication-security/README.md) | 72 | Protected loopback fixture verified; OAuth/TLS pending |
+| 10 | [Pagination, Streaming and Large Data](../chapters/10-pagination-streaming/README.md) | 81 | Offline traversal and byte-copy checks; SDK pending |
+| 11 | [Message Sources and Event-Driven Connectors](../chapters/11-message-sources-events/README.md) | 89 | SQLite receipt simulation verified; real source and broker pending |
 | 12 | Testing and Debugging MuleSoft Connectors | 97 | Planned Mule runtime and MUnit coverage |
 | 13 | Connector Packaging, Versioning and Anypoint Exchange | 104 | Planned descriptor and publication gates |
 | 14 | CI/CD and DevOps for MuleSoft Connectors | 110 | Planned controlled CI pipeline |

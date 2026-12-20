@@ -1,0 +1,5 @@
+<tls:context name="Customer360_TLS"
+    enabledProtocols="TLSv1.3,TLSv1.2">
+  <tls:trust-store path="approved-truststore.p12"
+      password="${secure::truststore.password}"/>
+</tls:context>

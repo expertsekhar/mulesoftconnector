@@ -1,0 +1,5 @@
+// Example safe structured log fields
+operation = "getCustomer"
+correlationId = "<request correlation ID>"
+outcome = "AUTHORIZATION"
+durationMs = 57
