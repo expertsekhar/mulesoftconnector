@@ -1,0 +1,15 @@
+<try>
+  <customer360:get-customer
+      config-ref="Customer360_Config"
+      customerId="#[vars.customerId]"/>
+  <error-handler>
+    <on-error-propagate
+        type="CUSTOMER360:INVALID_PARAMETER">
+      <logger level="WARN" message="Invalid input"/>
+    </on-error-propagate>
+    <on-error-propagate
+        type="CUSTOMER360:NOT_FOUND">
+      <logger level="INFO" message="Customer not found"/>
+    </on-error-propagate>
+  </error-handler>
+</try>

@@ -1,0 +1,6 @@
+@Throws(LookupErrorsProvider.class)
+public Customer getCustomer(
+    @Connection Customer360Connection client,
+    String customerId) {
+  return lookup(client, customerId);
+}

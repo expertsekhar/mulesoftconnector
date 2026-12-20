@@ -1,0 +1,12 @@
+private Customer lookup(Customer360Connection c,
+                        String id) {
+  try {
+    return c.getCustomer(id);
+  } catch (InvalidCustomerIdException ex) {
+    throw new ModuleException(
+        Customer360Error.INVALID_PARAMETER, ex);
+  } catch (CustomerNotFoundException ex) {
+    throw new ModuleException(
+        Customer360Error.NOT_FOUND, ex);
+  }
+}

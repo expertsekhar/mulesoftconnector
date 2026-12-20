@@ -1,0 +1,9 @@
+// Illustration: dynamic input on a future operation
+// Implement the resolver and validation before use.
+public void submitRecord(
+    @MetadataKeyId(CustomerProjectionKeysResolver.class)
+    String projection,
+    @TypeResolver(CustomerProjectionInputResolver.class)
+    Map<String, Object> record) {
+  // Validate fields and invoke the service.
+}

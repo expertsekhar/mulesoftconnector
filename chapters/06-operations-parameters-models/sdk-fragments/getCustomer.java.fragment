@@ -1,0 +1,6 @@
+// Method fragment in Customer360Operations
+public Customer getCustomer(
+    @Connection Customer360Connection client,
+    String customerId) {
+  return client.getCustomer(customerId);
+}

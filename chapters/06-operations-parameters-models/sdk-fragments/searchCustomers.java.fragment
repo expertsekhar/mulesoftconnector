@@ -1,0 +1,22 @@
+public List<Customer> searchCustomers(
+    @Connection Customer360Connection client,
+    @Config Customer360Config config,
+    @ParameterGroup("Filters")
+    CustomerSearchFilters filters) {
+  String status = filters.getStatus();
+  int limit = filters.getLimit();
+  if (status == null || !Set.of(
+      "ANY", "ACTIVE", "INACTIVE").contains(status)) {
+    throw new IllegalArgumentException("Invalid status");
+  }
+  if (limit < 1 || limit > 100) {
+    throw new IllegalArgumentException("Invalid limit");
+  }
+  return client.listCustomers().stream()
+      .filter(c -> config.isIncludeInactive()
+          || "ACTIVE".equals(c.getStatus()))
+      .filter(c -> "ANY".equals(status)
+          || status.equals(c.getStatus()))
+      .limit(limit)
+      .toList();
+}

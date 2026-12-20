@@ -1,0 +1,10 @@
+// Companion adaptation: separate provider for search validation.
+// Resolve SDK imports in the generated project.
+import java.util.Set;
+
+public class ValidationErrorsProvider implements ErrorTypeProvider {
+  @Override
+  public Set<ErrorTypeDefinition> getErrorTypes() {
+    return Set.of(Customer360Error.INVALID_PARAMETER);
+  }
+}

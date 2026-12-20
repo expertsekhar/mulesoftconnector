@@ -1,0 +1,6 @@
+// Update Customer360Extension.java declaration
+@Extension(name = "Customer360")
+@Configurations(Customer360Config.class)
+@JavaVersionSupport({JavaVersion.JAVA_17})
+@ErrorTypes(Customer360Error.class)
+public class Customer360Extension {}

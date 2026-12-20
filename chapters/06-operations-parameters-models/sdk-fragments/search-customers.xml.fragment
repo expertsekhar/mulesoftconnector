@@ -1,0 +1,7 @@
+<customer360:search-customers
+    config-ref="Customer360_Config"
+    status="ACTIVE" limit="10"/>
+
+<customer360:get-customer-with-context
+    config-ref="Customer360_Config"
+    customerId="#[vars.customerId]"/>

@@ -1,0 +1,12 @@
+public Result<Customer, CustomerLookupAttributes>
+    getCustomerWithContext(
+        @Connection Customer360Connection client,
+        String customerId) {
+  Customer customer = client.getCustomer(customerId);
+  return Result.<Customer, CustomerLookupAttributes>
+      builder()
+      .output(customer)
+      .attributes(new CustomerLookupAttributes(
+          customerId, "training"))
+      .build();
+}

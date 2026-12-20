@@ -1,0 +1,8 @@
+%dw 2.0
+output application/json
+---
+{
+  id: payload.customerId,
+  name: payload.customerName,
+  from: attributes.source
+}

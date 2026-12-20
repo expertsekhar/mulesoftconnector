@@ -5,16 +5,14 @@ import java.util.List;
 final class CustomerRepository {
   Customer find(String id) {
     if (id == null || id.isBlank()) {
-      throw new IllegalArgumentException(
-          "customerId is required");
+      throw new InvalidCustomerIdException();
     }
     return switch (id) {
       case "C1001" -> new Customer("C1001",
           "ABC Manufacturing", "ACTIVE");
       case "C1002" -> new Customer("C1002",
           "Delta Retail", "INACTIVE");
-      default -> throw new IllegalArgumentException(
-          "Unknown customer");
+      default -> throw new CustomerNotFoundException();
     };
   }
 

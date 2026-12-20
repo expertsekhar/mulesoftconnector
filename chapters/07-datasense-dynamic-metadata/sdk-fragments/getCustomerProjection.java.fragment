@@ -1,0 +1,20 @@
+@OutputResolver(output =
+    CustomerProjectionOutputResolver.class)
+public Map<String, Object> getCustomerProjection(
+    @Connection Customer360Connection client,
+    @MetadataKeyId(CustomerProjectionKeysResolver.class)
+    String projection, String customerId) {
+  if (!"SUMMARY".equals(projection)
+      && !"FULL".equals(projection)) {
+    throw new IllegalArgumentException(
+        "Unknown customer projection");
+  }
+  Customer c = client.getCustomer(customerId);
+  if ("SUMMARY".equals(projection)) {
+    return Map.of("customerId", c.getCustomerId(),
+        "customerName", c.getCustomerName());
+  }
+  return Map.of("customerId", c.getCustomerId(),
+      "customerName", c.getCustomerName(),
+      "status", c.getStatus());
+}

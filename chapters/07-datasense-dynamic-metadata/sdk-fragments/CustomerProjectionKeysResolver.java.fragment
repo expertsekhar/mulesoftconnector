@@ -1,0 +1,17 @@
+public class CustomerProjectionKeysResolver
+    implements TypeKeysResolver {
+  @Override
+  public String getCategoryName() {
+    return "CustomerProjection";
+  }
+
+  @Override
+  public Set<MetadataKey> getKeys(
+      MetadataContext context) {
+    return Set.of(
+        MetadataKeyBuilder.newKey("SUMMARY")
+            .withDisplayName("Customer summary").build(),
+        MetadataKeyBuilder.newKey("FULL")
+            .withDisplayName("Full customer").build());
+  }
+}

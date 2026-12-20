@@ -1,0 +1,29 @@
+public class CustomerProjectionOutputResolver
+    implements OutputTypeResolver<String> {
+  @Override
+  public String getCategoryName() {
+    return "CustomerProjection";
+  }
+  @Override
+  public String getResolverName() {
+    return "CustomerProjectionOutput";
+  }
+  @Override
+  public MetadataType getOutputType(
+      MetadataContext context, String key)
+      throws MetadataResolvingException {
+    if (!"SUMMARY".equals(key) && !"FULL".equals(key)) {
+      throw new MetadataResolvingException(
+          "Unknown customer projection",
+          FailureCode.INVALID_METADATA_KEY);
+    }
+    ObjectTypeBuilder type =
+        context.getTypeBuilder().objectType();
+    type.addField().key("customerId").value().stringType();
+    type.addField().key("customerName").value().stringType();
+    if ("FULL".equals(key)) {
+      type.addField().key("status").value().stringType();
+    }
+    return type.build();
+  }
+}

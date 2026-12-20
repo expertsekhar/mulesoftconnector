@@ -2,16 +2,16 @@
 
 Page numbers refer to the December 2026, 150-page interior.
 
-| Ch. | Chapter | Page | Initial status |
+| Ch. | Chapter | Page | Status after M2 |
 |---|---|---:|---|
 | 01 | [Modern MuleSoft and Anypoint Platform](../chapters/01-modern-anypoint/README.md) | 7 | Foundation exercise |
 | 02 | [Anatomy of a MuleSoft Connector](../chapters/02-connector-anatomy/README.md) | 14 | Foundation exercise |
 | 03 | [Development Environment and Toolchain](../chapters/03-toolchain/README.md) | 22 | Setup guide; actual Maven build pending |
 | 04 | [Building Your First Mule SDK Connector](../chapters/04-first-connector/README.md) | 29 | Offline verified; SDK starter pending |
 | 05 | [Configurations and Connection Providers](../chapters/05-configurations-connections/README.md) | 39 | Offline verified; SDK fragments pending |
-| 06 | Operations, Parameters and Data Models | 48 | Planned typed results and validation |
-| 07 | DataSense and Dynamic Metadata | 57 | Planned metadata resolver |
-| 08 | Exception Handling and Resilience | 64 | Planned typed errors and bounded retry |
+| 06 | [Operations, Parameters and Data Models](../chapters/06-operations-parameters-models/README.md) | 48 | Offline verified; SDK fragments pending |
+| 07 | [DataSense and Dynamic Metadata](../chapters/07-datasense-dynamic-metadata/README.md) | 57 | Offline projection and schema checks; Studio pending |
+| 08 | [Exception Handling and Resilience](../chapters/08-errors-resilience/README.md) | 64 | Offline verified; SDK error model and transport pending |
 | 09 | Authentication and Enterprise Security | 72 | Planned local authentication fixture |
 | 10 | Pagination, Streaming and Large Data | 81 | Planned paging and stream closure |
 | 11 | Message Sources and Event-Driven Connectors | 89 | Planned checkpoint and duplicate safety |

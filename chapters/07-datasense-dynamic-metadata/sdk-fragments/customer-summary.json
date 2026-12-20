@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "customerId": {"type": "string"},
+    "customerName": {"type": "string"}
+  },
+  "required": ["customerId", "customerName"],
+  "additionalProperties": false
+}

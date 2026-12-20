@@ -1,0 +1,6 @@
+// Customer360Error.java
+public enum Customer360Error
+    implements ErrorTypeDefinition<Customer360Error> {
+  INVALID_PARAMETER,
+  NOT_FOUND
+}

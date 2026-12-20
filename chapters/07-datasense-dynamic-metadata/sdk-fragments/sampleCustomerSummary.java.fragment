@@ -1,0 +1,7 @@
+// Fixed fixture; method in operation class
+@OutputJsonType(schema = "customer-summary.json")
+@MediaType("application/json")
+public String sampleCustomerSummary() {
+  return "{\"customerId\":\"C1001\","
+      + "\"customerName\":\"ABC Manufacturing\"}";
+}

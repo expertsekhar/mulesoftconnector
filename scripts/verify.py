@@ -29,10 +29,15 @@ def main():
     run("java", "-version")
     core = CH4 / "customer360-connector/src/main/java/com/example/customer360"
     source = [core / f"{name}.java" for name in (
-        "Customer", "CustomerRepository", "Customer360Operations")]
+        "Customer", "CustomerRepository", "Customer360Operations",
+        "InvalidCustomerIdException", "CustomerNotFoundException")]
     source += sorted((CH4 / "tests").rglob("*.java"))
     source += sorted((CH5 / "offline/src").rglob("*.java"))
     source += sorted((CH5 / "offline/tests").rglob("*.java"))
+    for folder in ("06-operations-parameters-models", "07-datasense-dynamic-metadata",
+                   "08-errors-resilience"):
+        for section in ("src", "tests"):
+            source += sorted((ROOT / "chapters" / folder / "offline" / section).rglob("*.java"))
     with tempfile.TemporaryDirectory(prefix="mulesoft-lab-") as out:
         run(*javac, *flags, "-encoding", "UTF-8", "-d", out, *source)
         classes = list(Path(out).rglob("*.class"))
@@ -41,8 +46,12 @@ def main():
         print(f"PASS: {len(classes)} Java 17-target class files")
         run("java", "-cp", out, "com.example.customer360.Chapter04Test")
         run("java", "-cp", out, "com.example.customer360.Chapter05Test")
+        for chapter in ("06", "07", "08"):
+            run("java", "-cp", out, f"com.example.customer360.Chapter{chapter}Test")
     run(sys.executable, "-m", "unittest", "discover", "-s", CH5 / "mock",
         "-p", "test_*.py", "-v")
+    run(sys.executable, "-m", "unittest", "discover", "-s",
+        ROOT / "chapters/07-datasense-dynamic-metadata", "-p", "test_*.py", "-v")
     print("PASS: offline companion checks (SDK/Mule runtime excluded)")
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 package com.example.customer360;
 
-public class Customer {
+public class Customer implements java.io.Serializable {
+  private static final long serialVersionUID = 1L;
   private String customerId;
   private String customerName;
   private String status;

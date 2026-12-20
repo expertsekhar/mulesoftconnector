@@ -49,3 +49,31 @@ Command: `python3 scripts/verify.py --reduced-jre`.
   signatures were not restricted to Java 17. This is **not** a successful
   `javac --release 17` qualification, actual JDK 17 execution, a Maven build,
   or MUnit/Mule SDK integration test.
+
+## Milestone 2 offline smoke evidence (2026-12-20)
+
+Command: `python3 scripts/verify.py --reduced-jre`.
+
+| Lane | Passed |
+|---|---:|
+| Chapter 4 domain regression | 10 |
+| Chapter 5 connection regression | 14 |
+| Chapter 5 loopback HTTP tests | 5 |
+| Chapter 6 operations and typed models | 23 |
+| Chapter 7 projection contracts | 15 |
+| Chapter 7 fixed-schema subset tests | 5 |
+| Chapter 8 errors and retry | 35 |
+| **Total** | **107** |
+
+78 new checks passed; all 29 prior checks passed again. 26 compiled class
+files had major version 61. The environment still lacked a full JDK 17
+and Maven; Java 21.0.13.1 compiled with source/target 17, then executed
+on Java 21, with no Java 17 API signature verification. This is only
+offline smoke evidence. The JSON schema tests intentionally check the
+small schema subset used here, not general JSON Schema compliance.
+
+SDK annotation/import resolution, Maven packaging, Studio/DataSense,
+real HTTP transport timeouts, Mule error namespace, reconnection,
+MUnit, runtime/CI qualification and Exchange publication remain pending.
+Retry tests use a synthetic clock and injected faults; the application
+must supply a timeout-enforcing transport and coordinate retry ownership.

@@ -13,8 +13,9 @@ flowchart LR
 
 The offline lab exercises the Java domain and the connection policy without
 Mule. The Chapter 5 mock implements an isolated HTTP contract. It is not yet
-wired to Mule SDK HTTP connectivity. Future work separates typed errors,
-metadata, pagination, event delivery, authentication, packaging, and AI tools.
+wired to Mule SDK HTTP connectivity. Milestone 2 adds typed operations, local metadata resolution, domain error
+classification and deterministic retry simulation. Future work covers pagination,
+event delivery, authentication, packaging, and AI tools.
 Never retry mutations blindly or expose local fixtures on public interfaces.
 
 Design decisions: explicit operation contracts; deterministic fixture data;

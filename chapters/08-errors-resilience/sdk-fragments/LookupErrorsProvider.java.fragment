@@ -1,0 +1,11 @@
+// LookupErrorsProvider.java
+import java.util.Set;
+
+public class LookupErrorsProvider
+    implements ErrorTypeProvider {
+  @Override
+  public Set<ErrorTypeDefinition> getErrorTypes() {
+    return Set.of(Customer360Error.INVALID_PARAMETER,
+                  Customer360Error.NOT_FOUND);
+  }
+}

@@ -4,10 +4,11 @@
 First edition — December 2026 | 18 chapters | 150 interior pages
 
 This companion grows the fictional Customer360 connector from a small Java
-fixture to an SDK-based connector and an enterprise case study. The first
-increment covers Chapters 1–5: architecture exercises, toolchain setup,
+fixture to an SDK-based connector and an enterprise case study. Milestones 1–2
+cover Chapters 1–8: architecture exercises, toolchain setup,
 Customer360 lookup and listing, connection lifecycle and configuration,
-and a local mock REST API. Later chapters are mapped, not yet implemented.
+a local mock REST API, typed operations, projection metadata, error mapping
+and bounded read retry. Chapters 9–18 are mapped, not yet implemented.
 
 ## Start here
 
@@ -22,7 +23,7 @@ python3 scripts/verify.py
 
 The default offline checks compile with `javac --release 17`, exercise the domain and
 connection logic, then run loopback HTTP fixture tests. They do **not** build
-or run Mule. This initial environment lacked a full JDK; the explicit `--reduced-jre` smoke mode compiled Java 17-target bytecode and ran it on Java 21, without Java 17 API-signature checking. Full JDK 17 validation is pending. The SDK project candidate and XML fragments need actual Maven,
+or run Mule. The qualification environment lacked a full JDK; the explicit `--reduced-jre` smoke mode compiled Java 17-target bytecode and ran it on Java 21, without Java 17 API-signature checking. Full JDK 17 validation is pending. The SDK project candidate and XML fragments need actual Maven,
 Mule SDK and runtime qualification.
 
 - [All 18 chapters and planned labs](docs/chapter-map.md)
@@ -30,6 +31,9 @@ Mule SDK and runtime qualification.
 - [Toolchain and SDK scaffolding](chapters/03-toolchain/README.md)
 - [First connector and offline tests](chapters/04-first-connector/README.md)
 - [Connection configuration and mock API](chapters/05-configurations-connections/README.md)
+- [Typed operations and data models](chapters/06-operations-parameters-models/README.md)
+- [DataSense and metadata](chapters/07-datasense-dynamic-metadata/README.md)
+- [Error contracts and resilience](chapters/08-errors-resilience/README.md)
 - [Runtime qualification and next gates](docs/qualification.md)
 
 The connector is teaching material using fictional records. Do not expose
