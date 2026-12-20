@@ -2,7 +2,7 @@
 
 Page numbers refer to the December 2026, 150-page interior.
 
-| Ch. | Chapter | Page | Status after M4 |
+| Ch. | Chapter | Page | Status after M5 |
 |---|---|---:|---|
 | 01 | [Modern MuleSoft and Anypoint Platform](../chapters/01-modern-anypoint/README.md) | 7 | Foundation exercise |
 | 02 | [Anatomy of a MuleSoft Connector](../chapters/02-connector-anatomy/README.md) | 14 | [CI/CD and DevOps for MuleSoft Connectors](../chapters/14-ci-cd-devops/README.md) | 110 | Digest gate verified; manual CI configured, not run; release inactive |
@@ -18,8 +18,8 @@ Page numbers refer to the December 2026, 150-page interior.
 | 12 | [Testing and Debugging MuleSoft Connectors](../chapters/12-testing-debugging/README.md) | 97 | Local HTTP/JDK contract verified; SDK and MUnit pending |
 | 13 | [Connector Packaging, Versioning and Anypoint Exchange](../chapters/13-packaging-exchange/README.md) | 104 | Synthetic descriptor/version gates verified; package and publication pending |
 | 14 | [CI/CD and DevOps for MuleSoft Connectors](../chapters/14-ci-cd-devops/README.md) | 110 | Digest gate verified; manual CI configured, not run; release inactive |
-| 15 | Connector Performance Optimization and Monitoring | 118 | Planned synthetic performance and telemetry |
-| 16 | REST Connect, XML SDK and Low-Code Connector Development | 125 | Planned API and XML examples |
+| 15 | [Connector Performance Optimization and Monitoring](../chapters/15-performance-monitoring/README.md) | 118 | Synthetic latency, bounded async and telemetry verified; Mule load pending |
+| 16 | [REST Connect, XML SDK and Low-Code Connector Development](../chapters/16-rest-connect-xml-sdk/README.md) | 125 | Offline contract/fixture/XML structure verified; generation/runtime pending |
 | 17 | AI, Agentic Integration and MCP Connector Development | 131 | Planned tool schema and authorization |
 | 18 | Enterprise Connector Case Study and Production Readiness | 139 | Planned integrated capstone and release gates |
 

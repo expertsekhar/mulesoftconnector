@@ -1,0 +1,9 @@
+<operation name="normalize-status">
+  <parameters>
+    <parameter name="status" type="string"/>
+  </parameters>
+  <body>
+    <mule:set-payload value="#[upper(trim(vars.status))]"/>
+  </body>
+  <output type="string"/>
+</operation>

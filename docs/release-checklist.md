@@ -1,6 +1,6 @@
 # Customer360 release readiness — NO-GO for Exchange/public deployment
 
-Status at M4: source labs only. A pass in a local fixture never substitutes
+Status at M5: source labs only. A pass in a local fixture never substitutes
 for the corresponding SDK/runtime test.
 
 | Gate | Required evidence | Current state |
@@ -12,6 +12,8 @@ for the corresponding SDK/runtime test.
 | Java and runtime compatibility | JDK and Mule patches, component minimums, actual tests per lane | Pending; no 4.9 support claim |
 | Functional tests | Generated XML binding, errors, metadata, lifecycle, stream/source behavior | Pending |
 | Consumer MUnit | Exact plugin resolved, real and mocked flow evidence | Pending |
+| Performance and monitoring | Real workload, runtime capacity, saturation, resource cleanup and privacy-safe telemetry | Pending; synthetic metrics only |
+| Alternate connector styles | Validated REST generation and XML module/consumer execution | Pending; contract structure only |
 | Security and licensing | Dependency/SBOM scan, license review, credential/transport controls | Pending |
 | Reproducibility/provenance | Trusted build identity, source commit, artifact and independently trusted digest | Pending |
 | Publication authorization | Explicit approval, exact release GAV, target region and business group, protected release controls | Not authorized |

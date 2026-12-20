@@ -1,0 +1,24 @@
+<property name="host" type="string"/>
+<property name="user" type="string"/>
+<property name="password" type="string" password="true"/>
+<http:request-config name="customer-http" basePath="/api/v1">
+  <http:request-connection protocol="HTTPS"
+      host="#[vars.host]" port="443">
+    <http:authentication>
+      <http:basic-authentication username="#[vars.user]"
+          password="#[vars.password]"/>
+    </http:authentication>
+  </http:request-connection>
+</http:request-config>
+<operation name="get-customer">
+  <parameters>
+    <parameter name="id" type="string"/>
+  </parameters>
+  <body>
+    <http:request method="GET" config-ref="customer-http"
+        path="/customers/{id}">
+      <http:uri-params>#[{id: vars.id}]</http:uri-params>
+    </http:request>
+  </body>
+  <output type="any"/>
+</operation>

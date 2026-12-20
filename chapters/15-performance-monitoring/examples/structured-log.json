@@ -1,0 +1,7 @@
+{
+  "operation": "getCustomer",
+  "correlationId": "test-017",
+  "durationMs": 142,
+  "outcome": "SUCCESS",
+  "attempt": 1
+}

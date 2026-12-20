@@ -4,13 +4,14 @@
 First edition — December 2026 | 18 chapters | 150 interior pages
 
 This companion grows the fictional Customer360 connector from a small Java
-fixture to an SDK-based connector and an enterprise case study. Milestones 1–4
-cover Chapters 1–14: architecture exercises, toolchain setup,
+fixture to an SDK-based connector and an enterprise case study. Milestones 1–5
+cover Chapters 1–16: architecture exercises, toolchain setup,
 Customer360 lookup and listing, connection lifecycle and configuration,
 a local mock REST API, typed operations, projection metadata, error mapping
 bounded read retry, a protected local API, cursor pagination, bounded byte
 streams, durable SQLite event receipts, test layers, descriptor/version and
-checksum gates, and manual offline CI. Chapters 15–18 are mapped, not yet
+checksum gates, manual offline CI, performance/telemetry labs, and REST
+Connect and XML SDK candidate contracts. Chapters 17–18 are mapped, not yet
 implemented.
 
 ## Start here
@@ -43,6 +44,8 @@ Mule SDK and runtime qualification.
 - [Testing and debugging](chapters/12-testing-debugging/README.md)
 - [Packaging and Exchange](chapters/13-packaging-exchange/README.md)
 - [CI/CD and integrity gates](chapters/14-ci-cd-devops/README.md)
+- [Performance and monitoring](chapters/15-performance-monitoring/README.md)
+- [REST Connect and XML SDK](chapters/16-rest-connect-xml-sdk/README.md)
 - [Release readiness checklist](docs/release-checklist.md)
 - [Runtime qualification and next gates](docs/qualification.md)
 

@@ -1,0 +1,33 @@
+#%RAML 1.0
+title: Customer360
+version: v1
+baseUri: https://api.example.com/api/v1
+mediaType: application/json
+securitySchemes:
+  basicAuth:
+    type: Basic Authentication
+securedBy: [basicAuth]
+types:
+  Customer:
+    type: object
+    properties:
+      customerId: string
+      status:
+        type: string
+        enum: [ACTIVE, INACTIVE]
+/customers/{id}:
+  uriParameters:
+    id:
+      type: string
+      required: true
+  get:
+    displayName: getCustomer
+    responses:
+      200:
+        body:
+          application/json:
+            type: Customer
+      401:
+        description: Authentication required
+      404:
+        description: Customer not found

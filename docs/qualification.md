@@ -137,3 +137,43 @@ Actual Maven install/verify, generated artifact descriptor, SDK tests,
 MUnit, runtime/transport qualification, dependency scanning and SBOM,
 artifact promotion, Exchange and deployment remain pending. See
 [release checklist](release-checklist.md) for the explicit NO-GO gates.
+
+## Milestone 5 offline smoke evidence (2026-12-20)
+
+Command: `python3 scripts/verify.py --reduced-jre`.
+
+| Lane | Passed |
+|---|---:|
+| Milestone 1–4 regression | 238 |
+| Chapter 15 Java bounded asynchronous lifecycle checks | 16 |
+| Chapter 15 Python latency, load and telemetry tests | 20 |
+| Chapter 16 contract, XML structure and loopback Basic-auth tests | 20 |
+| **Total** | **294** |
+
+56 new checks passed; all 238 earlier checks passed again. 40 Java
+17-target class files (major 61) were compiled and executed using Java
+21.0.13.1 reduced-runtime mode, not full JDK 17 --release qualification.
+The original book percentile calculation was also executed as a separate
+standalone exercise: p50 130 ms, p95/p99 600 ms, useful throughput 5/s,
+error rate 16.67% for the six synthetic samples. Its three redundant
+standalone assertions are not included in the regression total.
+
+The synthetic local Python load sweep used 80 requests per trial with
+a nominal 5 ms delay and a deliberate 10% failure rate. 72 successful and
+8 failed attempts were observed for each of 1, 2, 4 and 8 workers; peak
+in-flight work never exceeded the chosen worker count. Raw illustrative
+observations are in
+[synthetic-load-2026-12-20.jsonl](../chapters/15-performance-monitoring/evidence/synthetic-load-2026-12-20.jsonl).
+This is not a Mule, real API, production capacity or SLA measurement.
+Callback transport timeout, real concurrency and pool behavior, JVM and
+spill performance, soak, and deployed telemetry remain pending.
+
+PyYAML parsed the OpenAPI YAML and confirmed equality with its JSON
+counterpart. Selected RAML origin, security, response status and enum
+fields were compared locally; these checks are separate from the 294
+dependency-free regression checks. XML parsing and selected structure
+checks are not XSD validation or DataWeave execution. The local Basic-auth
+fixture intentionally uses HTTP on loopback and fictional credentials.
+REST Connect generation, Exchange asset publication, XML SDK build and
+Mule integration, verified HTTPS and security qualification remain pending.
+No GitHub Actions dispatch, real API calls, publication or deployment.

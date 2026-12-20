@@ -35,7 +35,8 @@ def main():
     source += sorted((CH5 / "offline/src").rglob("*.java"))
     source += sorted((CH5 / "offline/tests").rglob("*.java"))
     for folder in ("06-operations-parameters-models", "07-datasense-dynamic-metadata",
-                   "08-errors-resilience", "10-pagination-streaming", "12-testing-debugging"):
+                   "08-errors-resilience", "10-pagination-streaming", "12-testing-debugging",
+                   "15-performance-monitoring"):
         for section in ("src", "tests"):
             source += sorted((ROOT / "chapters" / folder / "offline" / section).rglob("*.java"))
     with tempfile.TemporaryDirectory(prefix="mulesoft-lab-") as out:
@@ -46,7 +47,7 @@ def main():
         print(f"PASS: {len(classes)} Java 17-target class files")
         run("java", "-cp", out, "com.example.customer360.Chapter04Test")
         run("java", "-cp", out, "com.example.customer360.Chapter05Test")
-        for chapter in ("06", "07", "08", "10"):
+        for chapter in ("06", "07", "08", "10", "15"):
             run("java", "-cp", out, f"com.example.customer360.Chapter{chapter}Test")
         run(sys.executable, ROOT / "chapters/12-testing-debugging/offline/run_http_contract.py", out)
     run(sys.executable, "-m", "unittest", "discover", "-s", CH5 / "mock",
@@ -55,7 +56,8 @@ def main():
         ROOT / "chapters/07-datasense-dynamic-metadata", "-p", "test_*.py", "-v")
     run(sys.executable, ROOT / "chapters/10-pagination-streaming/offline/paging_lab.py")
     for folder in ("09-authentication-security/mock", "11-message-sources-events/offline",
-                   "13-packaging-exchange/offline", "14-ci-cd-devops/offline"):
+                   "13-packaging-exchange/offline", "14-ci-cd-devops/offline",
+                   "15-performance-monitoring/offline", "16-rest-connect-xml-sdk/offline"):
         run(sys.executable, "-m", "unittest", "discover", "-s",
             ROOT / "chapters" / folder, "-p", "test_*.py", "-v")
     print("PASS: offline companion checks (SDK/Mule runtime excluded)")

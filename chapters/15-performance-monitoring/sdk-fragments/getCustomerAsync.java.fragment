@@ -1,0 +1,22 @@
+public void getCustomerAsync(
+        String customerId,
+        @Connection Customer360Connection connection,
+        CompletionCallback<Customer, Void> callback) {
+    CompletionStage<Customer> pending;
+    try {
+        pending = connection.fetchCustomerAsync(customerId);
+    } catch (RuntimeException error) {
+        callback.error(mapFailure(error));
+        return;
+    }
+    pending.whenComplete((customer, error) -> {
+        if (error != null) {
+            callback.error(mapFailure(error));
+        } else {
+            callback.success(
+                Result.<Customer, Void>builder()
+                    .output(customer)
+                    .build());
+        }
+    });
+}

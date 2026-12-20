@@ -20,7 +20,10 @@ The queue stub is in memory; no remote broker or real customer writes occur.
 Milestone 4 connects a JDK HTTP test client to a local fault fixture,
 adds synthetic descriptor/version and checksum checks, and configures
 manual-only offline CI. No actual SDK artifact or remote publication exists.
-Future work covers performance, alternative connector styles and AI tools.
+Milestone 5 adds a bounded asynchronous lookup simulation, synthetic load
+observations, safe telemetry shapes, a local Basic-auth contract fixture and
+OpenAPI/RAML/XML SDK candidate resources. No generated connector exists.
+Future work covers AI tools and the integrated capstone.
 Never retry mutations blindly or expose local fixtures on public interfaces.
 
 Design decisions: explicit operation contracts; deterministic fixture data;
