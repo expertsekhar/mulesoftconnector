@@ -1,0 +1,42 @@
+{
+  "source": "3256a77e75335a450bf259029af4f24b4e5c051e",
+  "scope": "Chapter 4 starter only; not release approval",
+  "lanes": {
+    "jdk17": {
+      "status": "PASS",
+      "detail": "Exact Java/Javac 17 required"
+    },
+    "maven": {
+      "status": "PASS",
+      "detail": "Maven >=3.9.8 running on Java 17 required"
+    },
+    "offline": {
+      "status": "PASS",
+      "detail": "Exit 0; strict JDK17 mode"
+    },
+    "sdk_build": {
+      "status": "FAIL",
+      "detail": "Maven clean verify exit 1"
+    },
+    "unit_reports": {
+      "status": "PENDING",
+      "detail": "Not executed"
+    },
+    "package_metadata": {
+      "status": "PENDING",
+      "detail": "Not executed"
+    },
+    "dependency_tree": {
+      "status": "PENDING",
+      "detail": "Not executed"
+    },
+    "sbom": {
+      "status": "PENDING",
+      "detail": "Not executed"
+    },
+    "source_checkout": {
+      "status": "PASS",
+      "detail": "Exact clean tracked checkout"
+    }
+  }
+}
