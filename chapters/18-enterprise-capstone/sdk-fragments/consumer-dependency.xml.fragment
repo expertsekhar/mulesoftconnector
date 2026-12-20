@@ -1,0 +1,7 @@
+<!-- Book 18.3 illustrative release only: actual authorized GAV required. -->
+<dependency>
+  <groupId>com.example.customer360</groupId>
+  <artifactId>customer360-connector</artifactId>
+  <version>1.0.0</version>
+  <classifier>mule-plugin</classifier>
+</dependency>

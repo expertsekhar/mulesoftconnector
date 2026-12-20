@@ -1,6 +1,6 @@
 # Customer360 release readiness — NO-GO for Exchange/public deployment
 
-Status at M5: source labs only. A pass in a local fixture never substitutes
+Status at M6: source labs only. A pass in a local fixture never substitutes
 for the corresponding SDK/runtime test.
 
 | Gate | Required evidence | Current state |
@@ -14,6 +14,7 @@ for the corresponding SDK/runtime test.
 | Consumer MUnit | Exact plugin resolved, real and mocked flow evidence | Pending |
 | Performance and monitoring | Real workload, runtime capacity, saturation, resource cleanup and privacy-safe telemetry | Pending; synthetic metrics only |
 | Alternate connector styles | Validated REST generation and XML module/consumer execution | Pending; contract structure only |
+| MCP and integrated capstone | Real client/server/transport, identity binding, tool authorization, deployed flow/recovery | Pending; offline local subset and capstone verified |
 | Security and licensing | Dependency/SBOM scan, license review, credential/transport controls | Pending |
 | Reproducibility/provenance | Trusted build identity, source commit, artifact and independently trusted digest | Pending |
 | Publication authorization | Explicit approval, exact release GAV, target region and business group, protected release controls | Not authorized |
@@ -26,3 +27,5 @@ the SDK and release example workflows inactive until their prerequisites
 are met. Once enabled, require proper release approvals even if a GitHub
 plan lacks protected environment reviewers. Record failure/skips separately
 from passes, and stop publication on any missing required evidence.
+
+The Chapter 18 [current manifest](../chapters/18-enterprise-capstone/evidence/current-gates.json) intentionally reports all seven real release gates PENDING and no candidate digest. The structural gate never grants release approval.

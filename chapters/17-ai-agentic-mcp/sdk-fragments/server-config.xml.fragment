@@ -1,0 +1,12 @@
+<!-- Book 17.3: local fixture configuration only; uncompiled. -->
+<http:listener-config name="HTTP_Listener_Config">
+  <http:listener-connection host="127.0.0.1" port="8081"/>
+</http:listener-config>
+<mcp:server-config name="MCP_Server_Config"
+    serverName="Customer360 MCP" serverVersion="1.0.0">
+  <mcp:streamable-http-server-connection
+      listenerConfig="HTTP_Listener_Config"
+      mcpEndpointPath="/mcp"
+      requestTimeout="10"
+      requestTimeoutUnit="SECONDS"/>
+</mcp:server-config>

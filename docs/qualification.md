@@ -177,3 +177,36 @@ fixture intentionally uses HTTP on loopback and fictional credentials.
 REST Connect generation, Exchange asset publication, XML SDK build and
 Mule integration, verified HTTPS and security qualification remain pending.
 No GitHub Actions dispatch, real API calls, publication or deployment.
+
+## Milestone 6 offline smoke evidence (2026-12-20)
+
+Command: `python3 scripts/verify.py --reduced-jre`.
+
+| Lane | Passed |
+|---|---:|
+| Milestone 1–5 regression | 294 |
+| Chapter 17 policy, protocol subset, stdio and fragment checks | 26 |
+| Chapter 18 capstone and structural manifest tests | 30 |
+| **Total** | **350** |
+
+56 new checks passed; all 294 prior checks passed again. 40 Java
+17-target class files (major 61) compiled and executed using Java
+21.0.13.1 reduced-runtime mode. Full JDK 17 --release signatures and
+execution remain pending. The standalone capstone completed authorized
+loopback lookup, durable database close/reopen checkpoint resume and
+commit-before-ack replay; the book's six synthetic manifest assertions
+also passed. Running the checker on the actual pending manifest returned
+nonzero as expected. Standalone assertions are redundant demonstration
+evidence, not counted again.
+
+MCP Connector 1.7.4 release notes identify protocol 2025-06-18, Java
+17 and Mule 4.9.6 minimum. The local teaching subset uses that protocol
+label and tests a self-contained stdin/stdout exchange, not full protocol
+conformance, Streamable HTTP, real LLM or Mule. The capstone reuses
+four prior Python labs and adds a local scoped SQLite checkpoint; no
+actual distributed system, downstream production authorization, real
+SDK compilation, Maven artifact, MUnit, Mule runtime tests, dependency
+scans, real performance acceptance, Exchange publication, deployment or
+certification has been performed. No GitHub Actions dispatch or external
+service calls were initiated. All seven real release gates remain pending;
+there is no approved candidate digest or release approval.

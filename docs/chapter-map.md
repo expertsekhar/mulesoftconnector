@@ -2,7 +2,7 @@
 
 Page numbers refer to the December 2026, 150-page interior.
 
-| Ch. | Chapter | Page | Status after M5 |
+| Ch. | Chapter | Page | Status after M6 |
 |---|---|---:|---|
 | 01 | [Modern MuleSoft and Anypoint Platform](../chapters/01-modern-anypoint/README.md) | 7 | Foundation exercise |
 | 02 | [Anatomy of a MuleSoft Connector](../chapters/02-connector-anatomy/README.md) | 14 | [CI/CD and DevOps for MuleSoft Connectors](../chapters/14-ci-cd-devops/README.md) | 110 | Digest gate verified; manual CI configured, not run; release inactive |
@@ -20,7 +20,7 @@ Page numbers refer to the December 2026, 150-page interior.
 | 14 | [CI/CD and DevOps for MuleSoft Connectors](../chapters/14-ci-cd-devops/README.md) | 110 | Digest gate verified; manual CI configured, not run; release inactive |
 | 15 | [Connector Performance Optimization and Monitoring](../chapters/15-performance-monitoring/README.md) | 118 | Synthetic latency, bounded async and telemetry verified; Mule load pending |
 | 16 | [REST Connect, XML SDK and Low-Code Connector Development](../chapters/16-rest-connect-xml-sdk/README.md) | 125 | Offline contract/fixture/XML structure verified; generation/runtime pending |
-| 17 | AI, Agentic Integration and MCP Connector Development | 131 | Planned tool schema and authorization |
-| 18 | Enterprise Connector Case Study and Production Readiness | 139 | Planned integrated capstone and release gates |
+| 17 | [AI, Agentic Integration and MCP Connector Development](../chapters/17-ai-agentic-mcp/README.md) | 131 | Offline policy/stdio subset verified; real MCP runtime pending |
+| 18 | [Enterprise Connector Case Study and Production Readiness](../chapters/18-enterprise-capstone/README.md) | 139 | Integrated offline capstone and structural release gate verified; NO-GO for release |
 
-Implement the remaining chapters incrementally. A planned item is not a completed lab.
+All 18 chapters now have companion material. Teaching-lab coverage is not SDK/runtime qualification; remaining release gates are tracked separately.

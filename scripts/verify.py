@@ -57,7 +57,8 @@ def main():
     run(sys.executable, ROOT / "chapters/10-pagination-streaming/offline/paging_lab.py")
     for folder in ("09-authentication-security/mock", "11-message-sources-events/offline",
                    "13-packaging-exchange/offline", "14-ci-cd-devops/offline",
-                   "15-performance-monitoring/offline", "16-rest-connect-xml-sdk/offline"):
+                   "15-performance-monitoring/offline", "16-rest-connect-xml-sdk/offline",
+                   "17-ai-agentic-mcp/offline", "18-enterprise-capstone/offline"):
         run(sys.executable, "-m", "unittest", "discover", "-s",
             ROOT / "chapters" / folder, "-p", "test_*.py", "-v")
     print("PASS: offline companion checks (SDK/Mule runtime excluded)")

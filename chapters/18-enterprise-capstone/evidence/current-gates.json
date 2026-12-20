@@ -1,0 +1,9 @@
+[
+  {"gate":"BUILD","status":"PENDING","sha256":null,"evidence":"No real SDK package; see docs/qualification.md"},
+  {"gate":"CONTRACT","status":"PENDING","sha256":null,"evidence":"Offline tests only; real consumer compatibility pending"},
+  {"gate":"RESILIENCE","status":"PENDING","sha256":null,"evidence":"Synthetic failures and SQLite receipt tests only"},
+  {"gate":"SECURITY","status":"PENDING","sha256":null,"evidence":"Local scope checks only; TLS OAuth SBOM and license review pending"},
+  {"gate":"RUNTIME","status":"PENDING","sha256":null,"evidence":"Mule SDK and MUnit not executed"},
+  {"gate":"PERFORMANCE","status":"PENDING","sha256":null,"evidence":"Synthetic timing only; runtime capacity pending"},
+  {"gate":"OPERATIONS","status":"PENDING","sha256":null,"evidence":"No approved deployment or exercised production recovery"}
+]

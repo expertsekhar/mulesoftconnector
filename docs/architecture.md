@@ -23,7 +23,10 @@ manual-only offline CI. No actual SDK artifact or remote publication exists.
 Milestone 5 adds a bounded asynchronous lookup simulation, synthetic load
 observations, safe telemetry shapes, a local Basic-auth contract fixture and
 OpenAPI/RAML/XML SDK candidate resources. No generated connector exists.
-Future work covers AI tools and the integrated capstone.
+Milestone 6 adds deterministic tool policy and a bounded local MCP-shaped
+session. The Python capstone reuses the protected REST fixture, telemetry
+and SQLite receipt lab, and adds scoped transactional reconciliation.
+Actual Java SDK assembly, Mule and real MCP qualification remain open.
 Never retry mutations blindly or expose local fixtures on public interfaces.
 
 Design decisions: explicit operation contracts; deterministic fixture data;

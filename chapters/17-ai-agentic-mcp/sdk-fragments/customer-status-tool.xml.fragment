@@ -1,0 +1,28 @@
+<!-- Book 17.4: known synthetic customer only. This Mule fragment has no
+     production identity/tenant enforcement. Do not deploy or expose it. -->
+<flow name="customer-status-tool">
+  <mcp:tool-listener config-ref="MCP_Server_Config"
+      name="get-customer-status">
+    <mcp:description>Retrieve synthetic customer status.</mcp:description>
+    <mcp:parameters-schema><![CDATA[
+      {"type":"object","properties":{"customerId":{
+        "type":"string","pattern":"^C[0-9]{4}$"}},
+        "required":["customerId"],
+        "additionalProperties":false}
+    ]]></mcp:parameters-schema>
+    <mcp:responses>
+      <mcp:text-tool-response-content text="#[write(payload, 'application/json')]"/>
+    </mcp:responses>
+    <mcp:on-error-responses>
+      <mcp:text-tool-response-content text="Lookup failed"/>
+    </mcp:on-error-responses>
+  </mcp:tool-listener>
+  <choice>
+    <when expression="#[payload.customerId == 'C1001']">
+      <set-payload value="#[{customerId: 'C1001', status: 'ACTIVE'}]"/>
+    </when>
+    <otherwise>
+      <raise-error type="APP:NOT_FOUND" description="Lookup failed"/>
+    </otherwise>
+  </choice>
+</flow>

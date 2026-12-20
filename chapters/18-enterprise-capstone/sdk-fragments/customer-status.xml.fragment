@@ -1,0 +1,17 @@
+<!-- Book 18.3: caller must authenticate and authorize vars.customerId first.
+     Obtain actual namespace, configuration and dependencies from the generated model. -->
+<sub-flow name="customer-status">
+  <customer360:get-customer config-ref="Customer360_Config"
+      customerId="#[vars.customerId]"/>
+  <ee:transform>
+    <ee:message>
+      <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  customerId: payload.customerId,
+  status: payload.status
+}]]></ee:set-payload>
+    </ee:message>
+  </ee:transform>
+</sub-flow>

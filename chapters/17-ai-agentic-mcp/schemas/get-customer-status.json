@@ -1,0 +1,22 @@
+{
+  "name": "get-customer-status",
+  "description": "Retrieve only the lifecycle status of an authorized synthetic customer. Read-only.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "customerId": {"type": "string", "pattern": "^C[0-9]{4}$"}
+    },
+    "required": ["customerId"],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "customerId": {"type": "string", "pattern": "^C[0-9]{4}$"},
+      "status": {"type": "string", "enum": ["ACTIVE", "INACTIVE"]}
+    },
+    "required": ["customerId", "status"],
+    "additionalProperties": false
+  },
+  "annotations": {"readOnlyHint": true, "destructiveHint": false}
+}
