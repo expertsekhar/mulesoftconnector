@@ -1,6 +1,6 @@
 # Customer360 release readiness — NO-GO for Exchange/public deployment
 
-Status on the isolated M7.1 branch: the Chapter 4 SDK starter passed hosted packaging qualification; the full integrated connector and runtime gates remain open. A pass in a local fixture never substitutes for the corresponding SDK/runtime test. See [qualification evidence](m7-qualification.md).
+Educational companion complete; this is a production-readiness teaching checklist, not a list of required educational work. At M7.1: the Chapter 4 SDK starter passed hosted packaging qualification; the full integrated connector and runtime gates remain open. A pass in a local fixture never substitutes for the corresponding SDK/runtime test. See [qualification evidence](m7-qualification.md).
 
 | Gate | Required evidence | Current state |
 |---|---|---|

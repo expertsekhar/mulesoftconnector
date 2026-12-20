@@ -24,8 +24,7 @@ Action references were resolved to full commit SHAs from the corresponding
 official action repositories; they have not been independently audited.
 Runner image and JDK/Python patch levels can change; the log records versions.
 No deployment or secrets are used. No push or PR trigger is enabled to
-avoid unsolicited Actions consumption. The workflow has not been executed;
-local YAML parsing is not hosted Actions validation.
+avoid unsolicited Actions consumption. The separate manual-only offline workflow was not executed. The isolated [M7.1 SDK qualification](../../docs/m7-qualification.md) did run in GitHub Actions and passed strict Java 17 offline checks, actual SDK starter packaging and SBOM generation.
 
 ## SDK CI and release templates — inactive
 
@@ -36,8 +35,7 @@ check wrapper distribution/wrapper digests, SDK, plugins and compatible
 runtime versions. Build the actual connector and a consumer app in a clean
 trusted workspace. Archive real SDK, Surefire and MUnit reports. Generate
 and scan an actual resolved-dependency SBOM; determine license compliance
-and reconcile the contents of the packaged plugin. No SBOM or security
-scan is claimed for the not-yet-built artifact.
+and reconcile the contents of the packaged plugin. The Chapter 4 starter SBOM exists; no vulnerability or licensing scan is claimed. The integrated production artifact has not been built.
 
 Do not enable the release example simply because its tag check succeeds:
 the source tag, full tested artifact, provenance, GAV, target organization,

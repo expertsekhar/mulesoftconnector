@@ -12,8 +12,7 @@ bounded read retry, a protected local API, cursor pagination, bounded byte
 streams, durable SQLite event receipts, test layers, descriptor/version and
 checksum gates, manual offline CI, performance/telemetry labs, and REST
 Connect and XML SDK candidate contracts, an MCP-shaped local tool session,
-and an integrated offline enterprise capstone. All chapter exercises are
-covered; runtime and release qualification remain open.
+and an integrated offline enterprise capstone. The educational companion is complete for the 18-chapter book. The separate chapter labs are not a single integrated production connector; Mule Runtime/production qualification is outside this educational scope.
 
 ## Start here
 
@@ -28,9 +27,10 @@ python3 scripts/verify.py
 
 The default offline checks compile with `javac --release 17`, exercise the domain and
 connection logic, then run loopback HTTP, schema and SQLite receipt tests. They do **not** build
-or run Mule. The qualification environment lacked a full JDK; the explicit `--reduced-jre` smoke mode compiled Java 17-target bytecode and ran it on Java 21, without Java 17 API-signature checking. The isolated M7.1 qualification passed 354 strict JDK 17 checks and built the Chapter 4 SDK starter using checksum-pinned Maven 3.9.8. The separate chapter fragments still need full SDK integration and Mule runtime qualification. See [M7 qualification evidence](docs/m7-qualification.md).
+or run Mule. The initial local qualification environment lacked a full JDK; the explicit `--reduced-jre` smoke mode compiled Java 17-target bytecode and ran it on Java 21, without Java 17 API-signature checking. The isolated M7.1 qualification passed 354 strict JDK 17 checks and built the Chapter 4 SDK starter using checksum-pinned Maven 3.9.8. The separate chapter fragments remain illustrative and are not claimed as an integrated Mule Runtime connector. See [M7 qualification evidence](docs/m7-qualification.md).
 
-- [All 18 chapters and planned labs](docs/chapter-map.md)
+- [All 18 chapters and companion labs](docs/chapter-map.md)
+- [Final educational completion review](docs/educational-review.md)
 - [Architecture and safety boundaries](docs/architecture.md)
 - [Toolchain and SDK scaffolding](chapters/03-toolchain/README.md)
 - [First connector and offline tests](chapters/04-first-connector/README.md)
@@ -50,9 +50,8 @@ or run Mule. The qualification environment lacked a full JDK; the explicit `--re
 - [Enterprise capstone](chapters/18-enterprise-capstone/README.md)
 - [Operations handover](docs/operations-handover.md)
 - [Release readiness checklist](docs/release-checklist.md)
-- [Runtime qualification and next gates](docs/qualification.md)
+- [Historical qualification evidence and optional production gates](docs/qualification.md)
 
 The connector is teaching material using fictional records. Do not expose
 the local mock to a public network, use real credentials or publish a connector
-as production-ready without qualification. Repository licensing terms have
-not been selected; no open-source license has been asserted.
+as production-ready without qualification. Repository licensing terms have not been selected; no open-source license has been asserted. Contact the author for any permissions beyond applicable rights. No certification or support commitment is implied.

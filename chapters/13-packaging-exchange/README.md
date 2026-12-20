@@ -2,13 +2,12 @@
 
 Run `python3 scripts/verify.py` from the root. This milestone verifies
 the descriptor and version policy against temporary **synthetic** ZIP/JAR
-fixtures; it neither creates nor publishes a real Mule connector binary.
+fixtures. The separate M7.1 hosted run created and inspected the actual Chapter 4 starter plugin; see [evidence](../../docs/m7-qualification.md). Neither exercise publishes a connector.
 
-Once an actual generated connector package exists, use the book's metadata
-gate with the independently qualified minimum runtime:
+Use the book's metadata gate on an actual generated package with the declared minimum under review (4.11.0 for this starter). The command checks metadata, not a tested runtime minimum:
 
 ```sh
-python3 chapters/13-packaging-exchange/offline/check_descriptor.py PACKAGE_PATH TESTED_MINIMUM
+python3 chapters/13-packaging-exchange/offline/check_descriptor.py PACKAGE_PATH 4.11.0
 ```
 
 The gate checks exactly one descriptor at

@@ -1,6 +1,10 @@
 # Qualification and release policy
 
-## Status for initial increment
+## Current educational status — December 2026
+
+Educational companion complete: all 18 chapter guides and labs are present. The isolated [M7.1 build](m7-qualification.md) passed 354 strict JDK 17 offline checks, five Maven repository tests, actual SDK starter generation/packaging and dependency inventory/SBOM. No real Mule Runtime consumer, MUnit suite or production release was qualified. Further production gates are optional learning extensions, not requirements for reading the book. The entries below preserve the historical progression and earlier proposed production qualification targets; they are not the current build status.
+
+## Status for initial increment (historical)
 - Offline domain, configuration and connection simulation: verified using the reduced-runtime smoke mode of
   `scripts/verify.py` on Java 21. Java 17 API-signature and execution checks remain pending.
 - Chapter 4 Mule SDK starter: **candidate**, SDK compilation and generated
@@ -9,7 +13,7 @@
 - No Exchange publication, CloudHub deployment, production credentials, or
   external system access. No certification claim.
 
-## Runtime qualification matrix
+## Original runtime qualification matrix (historical)
 | Lane | Intended role | Qualification |
 |---|---|---|
 | JDK 17 | Production build/toolchain baseline | Class-file major 61 smoke; Java 17 API signature and execution pending |
@@ -21,7 +25,7 @@ Do not claim 4.9 support while the candidate POM declares 4.11.0. Reconcile
 component minimums, dependencies, extension metadata and consumers before
 adjusting that property. Check release cadence before using an Edge line.
 
-## Next qualification gate
+## Original proposed production qualification gate (historical)
 1. Install JDK 17 and Maven >= 3.9.8; capture `mvn -version`.
 2. Generate and build official SDK scaffold with approved repositories.
 3. Build the candidate after comparing imports and packaging. Run domain and
