@@ -1,0 +1,14 @@
+// Customer360Config.java - class declaration
+@Configuration(name = "config")
+@Operations(Customer360Operations.class)
+@ConnectionProviders(
+    Customer360ConnectionProvider.class)
+public class Customer360Config {
+  @Parameter
+  @Optional(defaultValue = "true")
+  private boolean includeInactive;
+
+  public boolean isIncludeInactive() {
+    return includeInactive;
+  }
+}

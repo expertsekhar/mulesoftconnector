@@ -1,0 +1,6 @@
+<dependency>
+  <groupId>com.example.customer360</groupId>
+  <artifactId>customer360-connector</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <classifier>mule-plugin</classifier>
+</dependency>

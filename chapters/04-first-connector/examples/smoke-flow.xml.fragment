@@ -1,0 +1,7 @@
+<flow name="customer-lookup-smoke">
+  <!-- Scheduler source configured in Studio -->
+  <customer360:get-customer customerId="C1001"/>
+  <logger level="INFO"
+      message="#[payload.customerId ++
+        &apos;:&apos; ++ payload.status]"/>
+</flow>

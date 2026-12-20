@@ -1,0 +1,32 @@
+public class Customer360ConnectionProvider
+    implements CachedConnectionProvider<
+        Customer360Connection> {
+
+  @Parameter
+  private String dataset;
+
+  @Override
+  public Customer360Connection connect()
+      throws ConnectionException {
+    if (!"training".equals(dataset)) {
+      throw new ConnectionException(
+          "Unsupported training dataset");
+    }
+    return new Customer360Connection();
+  }
+
+  @Override
+  public ConnectionValidationResult validate(
+      Customer360Connection connection) {
+    return connection != null && connection.isOpen()
+        ? ConnectionValidationResult.success()
+        : ConnectionValidationResult.failure(
+            "Training connection is closed",
+            new IllegalStateException("Closed"));
+  }
+
+  @Override
+  public void disconnect(Customer360Connection c) {
+    if (c != null) c.close();
+  }
+}

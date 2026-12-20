@@ -1,0 +1,5 @@
+// Customer360Extension.java - class declaration
+@Extension(name = "Customer360")
+@Configurations(Customer360Config.class)
+@JavaVersionSupport({JavaVersion.JAVA_17})
+public class Customer360Extension {}

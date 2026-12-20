@@ -1,0 +1,7 @@
+<customer360:config name="Customer360_Config"
+    includeInactive="false">
+  <customer360:connection dataset="training"/>
+</customer360:config>
+
+<customer360:list-customers
+    config-ref="Customer360_Config"/>

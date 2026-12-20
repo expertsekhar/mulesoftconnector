@@ -1,0 +1,16 @@
+public class Customer360Operations {
+  public Customer getCustomer(
+      @Connection Customer360Connection client,
+      String customerId) {
+    return client.getCustomer(customerId);
+  }
+
+  public List<Customer> listCustomers(
+      @Connection Customer360Connection client,
+      @Config Customer360Config config) {
+    return client.listCustomers().stream()
+        .filter(c -> config.isIncludeInactive()
+            || "ACTIVE".equals(c.getStatus()))
+        .toList();
+  }
+}

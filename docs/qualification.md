@@ -1,0 +1,51 @@
+# Qualification and release policy
+
+## Status for initial increment
+- Offline domain, configuration and connection simulation: verified using the reduced-runtime smoke mode of
+  `scripts/verify.py` on Java 21. Java 17 API-signature and execution checks remain pending.
+- Chapter 4 Mule SDK starter: **candidate**, SDK compilation and generated
+  schema model pending. Chapter 5 SDK declarations are **fragments**.
+- Local REST fixture: loopback-only contract checks; no actual Mule HTTP integration.
+- No Exchange publication, CloudHub deployment, production credentials, or
+  external system access. No certification claim.
+
+## Runtime qualification matrix
+| Lane | Intended role | Qualification |
+|---|---|---|
+| JDK 17 | Production build/toolchain baseline | Class-file major 61 smoke; Java 17 API signature and execution pending |
+| Mule 4.9 LTS / Java 17 | Long-lived runtime target | Pending; requires compatibility proof and minimum version review |
+| Mule 4.13 Edge / Java 17 | Newer runtime target per December 2026 edition | Pending; pin exact supported patch |
+| SDK parent 1.11.0 | Documented forward-compatible build baseline | Pending Maven/SDK build |
+
+Do not claim 4.9 support while the candidate POM declares 4.11.0. Reconcile
+component minimums, dependencies, extension metadata and consumers before
+adjusting that property. Check release cadence before using an Edge line.
+
+## Next qualification gate
+1. Install JDK 17 and Maven >= 3.9.8; capture `mvn -version`.
+2. Generate and build official SDK scaffold with approved repositories.
+3. Build the candidate after comparing imports and packaging. Run domain and
+   generated SDK tests separately, with actual test reports.
+4. Inspect Mule plugin descriptor and operation model; run a real consumer
+   MUnit/runtime smoke app. Confirm lookup, list, error and configuration behavior.
+5. Qualify runtime lanes separately. Record exact runtime, Java, SDK, source
+   commit, artifact digest, result and limitations. Publish only after approval.
+
+Official sources:
+- https://docs.mulesoft.com/mule-sdk/latest/getting-started
+- https://docs.mulesoft.com/mule-sdk/latest/forward-compatibility
+- https://docs.mulesoft.com/mule-sdk/latest/forward-compatibility-min-mule-version
+- https://docs.mulesoft.com/mule-sdk/latest/connections
+- https://docs.mulesoft.com/release-notes/mule-runtime/java-adoption
+
+## Initial offline smoke evidence (2026-12-20)
+Command: `python3 scripts/verify.py --reduced-jre`.
+
+- Java 21.0.13.1 modular compiler; Java 17 source/target options, class-file major 61: 8 classes.
+- Chapter 4: 10 checks passed.
+- Chapter 5: 14 checks passed.
+- Python local HTTP fixture: 5 tests passed.
+- Total: 29 passed, 0 failed. A compiler warning confirmed system module
+  signatures were not restricted to Java 17. This is **not** a successful
+  `javac --release 17` qualification, actual JDK 17 execution, a Maven build,
+  or MUnit/Mule SDK integration test.
