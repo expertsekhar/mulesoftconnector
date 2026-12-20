@@ -21,9 +21,9 @@ def java17(java_text, javac_text):
                 and re.search(r'(?m)^javac 17(?:[.\s+-]|$)', javac_text))
 
 def maven_supported(output):
-    m = re.search(r"Apache Maven (\d+)\.(\d+)\.(\d+)", output)
+    m = re.search(r"Apache Maven 3\.9\.8(?:\s|$)", output)
     j = re.search(r"Java version: 17(?:[.,\s+-]|$)", output)
-    return bool(m and tuple(map(int,m.groups())) >= (3,9,8) and j)
+    return bool(m and j)
 
 def unit_report(directory):
     paths=list(directory.glob("TEST-*.xml"))
@@ -121,7 +121,7 @@ def main():
         record("jdk17","PASS" if java_ok else "BLOCKED","Exact Java/Javac 17 required")
         _,m=run(output,"maven","mvn","-version")
         maven_ok=maven_supported(m)
-        record("maven","PASS" if maven_ok else "BLOCKED","Maven >=3.9.8 running on Java 17 required")
+        record("maven","PASS" if maven_ok else "BLOCKED","Exact Maven 3.9.8 running on Java 17 required")
         if args.preflight or not clean or not java_ok:
             return 0 if clean and java_ok and maven_ok and args.preflight else 1
         code,_=run(output,"offline",sys.executable,ROOT/"scripts/verify.py",timeout=180)
@@ -158,6 +158,13 @@ def main():
         reports=PROJECT/"target/surefire-reports"
         if reports.is_dir():
             shutil.copytree(reports,output/"surefire-reports",dirs_exist_ok=True)
+        # Archive the actual candidate, even if later metadata validation fails.
+        # This is a diagnostic artifact, not a release asset.
+        packages=sorted((PROJECT/"target").glob("*-mule-plugin.jar"))
+        for file in packages:
+            if file.is_file() and file.stat().st_size <= 100*1024*1024:
+                (output/"candidate").mkdir(exist_ok=True)
+                shutil.copy2(file,output/"candidate"/file.name)
         for file in (PROJECT/"target").glob("bom.*"):
             if file.is_file(): shutil.copy2(file,output/file.name)
 

@@ -23,3 +23,14 @@ Remaining release gates: actual SDK plugin build and inspection; assembled conne
 - [Diagnostic archive](https://github.com/expertsekhar/mulesoftconnector/actions/runs/50626731254/artifacts/17366795613), 16,580 bytes; independently downloaded and SHA-256 matched the Actions artifact digest: `d8a2331b805f5ffab7c52dc6b68a2200af3ceb28d389fca639182b415b7eae47`. Listed expiry: 3 January 2027. Preserve the archive separately if needed.
 - Next gate: pin a checksum-verified Maven 3.9.x distribution (start with the documented minimum 3.9.8) and rerun the isolated qualification; do not assume that downgrading fixes the SDK until the run passes. Review setup-java and artifact action deprecation warnings before establishing a permanent release workflow. Subsequent SDK/runtime functional, security, full assembly, and publication gates remain open.
 - No changes to main, no Exchange or deployment, no release tag. The starter does not establish Mule 4.9 compatibility.
+
+## M7.1 compatibility retry
+
+The branch workflow downloads the exact Maven 3.9.8 binary distribution,
+checks the pinned SHA-512 from the official
+[Apache checksum](https://archive.apache.org/dist/maven/maven-3/3.9.8/binaries/apache-maven-3.9.8-bin.tar.gz.sha512),
+and checks that Maven reports exactly 3.9.8 running with Java 17 before
+the SDK build. This tests the documented minimum version as an isolated
+diagnostic, not a production recommendation. The earlier run remains
+the historical baseline; a new run must demonstrate a fix. The actual
+candidate JAR is archived (when produced), not deployed or published.

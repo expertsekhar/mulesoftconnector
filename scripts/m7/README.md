@@ -1,5 +1,5 @@
 # M7 isolated SDK starter qualification
-Run on a clean checkout of the exact commit, with Java/Javac 17 and Maven >=3.9.8
+Run on a clean checkout of the exact commit, with Java/Javac 17 and exactly Maven 3.9.8
 running under Java 17:
 ```sh
 python3 scripts/m7/qualify.py --source "$(git rev-parse HEAD)" --output qualification
@@ -14,3 +14,12 @@ claim real integration, or scan vulnerabilities. Actual SDK scaffold comparison,
 connected API assembly, generated model and consumer MUnit remain independent
 gates. A SBOM is an inventory, not a security scan. The 4.11.0 POM minimum
 is not a qualified runtime and cannot establish 4.9 support.
+
+M7.1 deliberately pins Maven 3.9.8 to investigate the Maven 3.10.2
+extension-model API incompatibility. The binary is fetched from Maven
+Central with the exact Apache archive SHA-512 pinned in the branch workflow.
+This archived Maven is for isolated compatibility testing, not a blanket
+production toolchain recommendation. Review advisories and qualify a
+supported newer compatible Maven before public production release.
+The actual plugin JAR, if produced, is archived as diagnostic evidence
+alongside the build logs; not published to Exchange.

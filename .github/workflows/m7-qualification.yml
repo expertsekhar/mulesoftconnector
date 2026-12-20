@@ -22,9 +22,29 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
+      - name: Install checksum-pinned Maven 3.9.8 (diagnostic compatibility lane)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification
+          archive="$RUNNER_TEMP/apache-maven-3.9.8-bin.tar.gz"
+          url="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.8/apache-maven-3.9.8-bin.tar.gz"
+          sha512="7d171def9b85846bf757a2cec94b7529371068a0670df14682447224e57983528e97a6d1b850327e4ca02b139abaab7fcb93c4315119e6f0ffb3f0cbc0d0b9a2"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --max-time 120 "$url" --output "$archive"
+          printf '%s  %s\n' "$sha512" "$archive" | sha512sum --check --strict | tee qualification/maven-distribution-check.log
+          printf 'Maven 3.9.8 official archive SHA512: %s\n' "$sha512" >> qualification/maven-distribution-check.log
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/apache-maven-3.9.8/bin" >> "$GITHUB_PATH"
+          echo "MAVEN_HOME=$RUNNER_TEMP/apache-maven-3.9.8" >> "$GITHUB_ENV"
+          echo "M2_HOME=$RUNNER_TEMP/apache-maven-3.9.8" >> "$GITHUB_ENV"
       - name: Verify offline suite and SDK starter only
         run: |
-          python3 scripts/m7/qualify.py --source "$GITHUB_SHA" --output qualification
+          status=0
+          python3 scripts/m7/qualify.py --source "$GITHUB_SHA" --output qualification || status=$?
+          if test -f qualification/qualification.json; then
+            cat qualification/qualification.json
+          fi
+          exit "$status"
       - name: Archive diagnostic evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

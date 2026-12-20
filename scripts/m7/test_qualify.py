@@ -19,6 +19,10 @@ class QualificationTests(unittest.TestCase):
         self.assertTrue(maven_supported('Apache Maven 3.9.8\nJava version: 17.0.15, vendor: Example'))
         self.assertFalse(maven_supported('Apache Maven 3.9.7\nJava version: 17.0.15'))
         self.assertFalse(maven_supported('Apache Maven 3.9.9\nJava version: 21.0.2'))
+        self.assertFalse(maven_supported('Apache Maven 3.9.8\nJava version: 21.0.2'))
+        self.assertFalse(maven_supported('Apache Maven 3.9.9\nJava version: 17.0.15'))
+        self.assertFalse(maven_supported('Apache Maven 3.10.2\nJava version: 17.0.15'))
+        self.assertFalse(maven_supported('Apache Maven 3.9.8-RC1\nJava version: 17.0.15'))
 
     def test_report(self):
         with tempfile.TemporaryDirectory() as temp:
